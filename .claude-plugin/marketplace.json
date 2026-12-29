@@ -1,0 +1,14 @@
+{
+  "name": "kiji-agent",
+  "owner": {
+    "name": "zen1975"
+  },
+  "description": "kiji-agent：会社の一次情報にもとづく SEO 記事制作キット（Claude Code プラグイン）",
+  "plugins": [
+    {
+      "name": "kiji",
+      "source": "./",
+      "description": "会社の一次情報にもとづく SEO 記事を、企業DB・基本KW・KW選出・設計・執筆・QC の6工程で作るキット（スキルと MCP の道具）"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+# 架空の会社のデモ。工程1で取材シート（docs/interview.md）から整理した独自のネタの見本。
+schema_version: 1
+approved: true   # 本来は使う人が中身を確かめて付ける（デモなので付けてある）
+items:
+  - id: case-aoba-conventional
+    kind: case
+    title: あおば町・築35年の在来工法の浴室をユニットバスに
+    topics: [浴室リフォーム, 在来工法, 寒さ, 費用, 土台]
+    situation: あおば町の築35年の木造住宅で、タイル張りの在来工法の浴室は冬にとても寒く、床の目地のひび割れも気になっていました。
+    action: 解体したところ土台の一部が傷んでいたため、補修してから、床に断熱材の入ったユニットバスを設置しました。
+    result: 工期は7日、費用は152万円（税込）で、冬でも浴室に入るときの寒さが和らいだとうかがっています。
+    consent: true
+    values: [築35年, 7日, 152万円]
+    source: interview
+  - id: voice-minato-estimate
+    kind: voice
+    title: 見積もりの説明についてのお客様の声
+    topics: [見積もり, 内訳, 比較]
+    quote: 見積もりの項目を一つずつ説明してもらえたので、他社と比べやすかった
+    speaker: みなと町の50代のお客様
+    consent: true
+    source: interview
+  - id: opinion-grade
+    kind: opinion
+    title: グレードは毎日使う機能から決める
+    topics: [グレード, オプション, 費用]
+    claim: 浴室のグレードで迷ったら、毎日使う機能から決めると後悔が少なくなります。
+    reason: 浴室の相談では、付けたものの使わなくなったオプションの話をよく聞くためです。
+    speaker: 一級建築士の担当者（施工管理の経験15年）
+    values: [15年]
+    source: interview
+  - id: method-underfloor-check
+    kind: method
+    title: 現地調査で床下点検口から土台と配管を確かめる
+    topics: [追加工事, 見積もり, 現地調査, 土台, 配管]
+    claim: 現地調査では床下点検口から土台と配管の状態を確かめ、追加工事が出そうなときは見積もりの前にお伝えしています。
+    reason: 解体してから追加費用が出ると、お客様の予算の計画が崩れてしまうためです。
+    values: [床下点検口]
+    source: interview
+  - id: data-conventional-share
+    kind: data
+    title: 2025年の浴室リフォームのうち在来工法からの交換の件数
+    topics: [在来工法, 浴室リフォーム, ユニットバス]
+    claim: 2025年に完了した浴室リフォーム42件のうち、在来工法からユニットバスへの交換は17件でした。
+    basis: 2025年1月〜12月に完了した浴室リフォームを当社で数えた結果です。
+    values: [42件, 17件]
+    source: interview
+  - id: local-salt-damage
+    kind: local
+    title: 海に近い地域では換気扇や金具のさびが出やすい
+    topics: [換気扇, 点検, 交換時期]
+    claim: みなと町など海に近い地域では、浴室の換気扇や金具に塩害によるさびが出やすくなります。
+    reason: 当社の点検で、海沿いの住宅の換気扇の不具合をよく見るためです。
+    source: interview

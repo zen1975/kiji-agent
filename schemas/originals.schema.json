@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "OriginalItem": {
+      "additionalProperties": false,
+      "description": "独自のネタ1件。上位ページが書けない、この会社の一次情報。",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "description": "case=事例 voice=お客様の声 opinion=担当者の見解 method=自社のやり方 data=自社のデータ local=地域の事情",
+          "enum": [
+            "case",
+            "voice",
+            "opinion",
+            "method",
+            "data",
+            "local"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 2,
+          "title": "Title",
+          "type": "string"
+        },
+        "topics": {
+          "description": "結びつく話題の語（KW との照合に使う）",
+          "items": {
+            "type": "string"
+          },
+          "title": "Topics",
+          "type": "array"
+        },
+        "situation": {
+          "default": "",
+          "description": "case：お客様の状況・困りごと",
+          "maxLength": 600,
+          "title": "Situation",
+          "type": "string"
+        },
+        "action": {
+          "default": "",
+          "description": "case：会社がしたこと",
+          "maxLength": 600,
+          "title": "Action",
+          "type": "string"
+        },
+        "result": {
+          "default": "",
+          "description": "case：結果",
+          "maxLength": 600,
+          "title": "Result",
+          "type": "string"
+        },
+        "claim": {
+          "default": "",
+          "description": "opinion/method/data/local：言いたいこと",
+          "maxLength": 600,
+          "title": "Claim",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "description": "opinion/method/local：そう言える理由",
+          "maxLength": 600,
+          "title": "Reason",
+          "type": "string"
+        },
+        "basis": {
+          "default": "",
+          "description": "data：集計の範囲・期間・件数",
+          "maxLength": 400,
+          "title": "Basis",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "description": "voice：お客様の言葉",
+          "maxLength": 600,
+          "title": "Quote",
+          "type": "string"
+        },
+        "speaker": {
+          "default": "",
+          "description": "voice/opinion：話した人（匿名の属性・役職）",
+          "maxLength": 120,
+          "title": "Speaker",
+          "type": "string"
+        },
+        "consent": {
+          "default": false,
+          "description": "voice・お客様の事例：掲載の同意を得ている",
+          "title": "Consent",
+          "type": "boolean"
+        },
+        "values": {
+          "description": "照合に使う数字・固有名詞（本文の表記のまま）",
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "source": {
+          "description": "company.yaml の sources[].id（取材メモは docs/ の資料）",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "source"
+      ],
+      "title": "OriginalItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "originals.yaml：独自のネタの一覧。お客様の話を含むので、使う人が承認する。",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "approved": {
+      "default": false,
+      "description": "使う人が中身を確かめたら true にする（エージェントは付けない）",
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/OriginalItem"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "title": "Originals",
+  "type": "object"
+}

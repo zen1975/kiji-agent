@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "keyword": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Keyword",
+          "type": "string"
+        },
+        "seed": {
+          "default": "",
+          "title": "Seed",
+          "type": "string"
+        },
+        "volume": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Volume"
+        },
+        "volume_range": {
+          "default": "",
+          "title": "Volume Range",
+          "type": "string"
+        },
+        "competition": {
+          "default": "UNKNOWN",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "UNKNOWN"
+          ],
+          "title": "Competition",
+          "type": "string"
+        },
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "selected",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "auto_reasons": {
+          "description": "道具が付けた除外・注意の理由",
+          "items": {
+            "type": "string"
+          },
+          "title": "Auto Reasons",
+          "type": "array"
+        },
+        "reason": {
+          "default": "",
+          "description": "エージェントが選んだ・外した理由",
+          "maxLength": 400,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "keyword"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "keywords.yaml",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "approved": {
+      "default": false,
+      "description": "使う人が承認したら true（エージェントは書き換えない）",
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/Candidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+    }
+  },
+  "title": "Keywords",
+  "type": "object"
+}

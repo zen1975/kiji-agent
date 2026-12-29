@@ -1,0 +1,26 @@
+{
+  "name": "kiji",
+  "version": "0.0.1",
+  "description": "会社の一次情報にもとづく SEO 記事を、企業DB・基本KW・KW選出・設計・執筆・QC の6工程で作るキット（スキルと MCP の道具）",
+  "author": {
+    "name": "zen1975"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/zen1975/kiji-agent",
+  "mcpServers": {
+    "kiji": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "--extra",
+        "mcp",
+        "kiji-mcp"
+      ],
+      "env": {
+        "KIJI_WORKSPACE": "${CLAUDE_PROJECT_DIR}/kiji-workspace"
+      }
+    }
+  }
+}

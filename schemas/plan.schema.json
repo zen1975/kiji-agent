@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "OriginalTopic": {
+      "additionalProperties": false,
+      "description": "上位ページが扱っていない、この会社だから書ける話題。",
+      "properties": {
+        "topic": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Topic",
+          "type": "string"
+        },
+        "originals": {
+          "description": "根拠にする独自のネタの id（originals.yaml）",
+          "items": {
+            "type": "string"
+          },
+          "title": "Originals",
+          "type": "array"
+        },
+        "facts": {
+          "description": "根拠にする事実の id（company.yaml）",
+          "items": {
+            "type": "string"
+          },
+          "title": "Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "topic"
+      ],
+      "title": "OriginalTopic",
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "h2": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "H2",
+          "type": "string"
+        },
+        "h3": {
+          "items": {
+            "type": "string"
+          },
+          "title": "H3",
+          "type": "array"
+        },
+        "points": {
+          "description": "この見出しで書く話題",
+          "items": {
+            "type": "string"
+          },
+          "title": "Points",
+          "type": "array"
+        },
+        "facts": {
+          "description": "使う事実の id（company.yaml）",
+          "items": {
+            "type": "string"
+          },
+          "title": "Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "h2"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "Solution": {
+      "additionalProperties": false,
+      "description": "記事の解決策。根拠は必ず独自のネタにする（生成 AI に引用される一次情報にするため）。",
+      "properties": {
+        "problem": {
+          "description": "読者が困っていること",
+          "maxLength": 300,
+          "minLength": 4,
+          "title": "Problem",
+          "type": "string"
+        },
+        "answer": {
+          "description": "記事の結論を1〜2文。導入文に先に書く",
+          "maxLength": 300,
+          "minLength": 10,
+          "title": "Answer",
+          "type": "string"
+        },
+        "h2": {
+          "description": "解決策を書く見出し（sections のどれか）",
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "H2",
+          "type": "string"
+        },
+        "originals": {
+          "description": "解決策の根拠にする独自のネタの id",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Originals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "problem",
+        "answer",
+        "h2",
+        "originals"
+      ],
+      "title": "Solution",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "plan.yaml：エージェントが design.json を読んで決める構成。",
+  "properties": {
+    "keyword": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Keyword",
+      "type": "string"
+    },
+    "title": {
+      "description": "タイトル案",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "meta_description": {
+      "default": "",
+      "description": "メタ説明の案",
+      "maxLength": 300,
+      "title": "Meta Description",
+      "type": "string"
+    },
+    "reader": {
+      "description": "想定する読者と検索の意図",
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Reader",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "minItems": 1,
+      "title": "Sections",
+      "type": "array"
+    },
+    "faq": {
+      "description": "よくある質問（質問文）",
+      "items": {
+        "type": "string"
+      },
+      "title": "Faq",
+      "type": "array"
+    },
+    "solution": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Solution"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "解決策（既定で必須）"
+    },
+    "original_topics": {
+      "description": "上位ページに無い独自の話題（design.json の original_candidates から）",
+      "items": {
+        "$ref": "#/$defs/OriginalTopic"
+      },
+      "title": "Original Topics",
+      "type": "array"
+    },
+    "internal_links": {
+      "description": "入れる内部リンクの URL",
+      "items": {
+        "type": "string"
+      },
+      "title": "Internal Links",
+      "type": "array"
+    },
+    "author": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "著者（company.yaml の people の id）",
+      "title": "Author"
+    },
+    "supervisor": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "監修者（company.yaml の people の id・任意）",
+      "title": "Supervisor"
+    }
+  },
+  "required": [
+    "keyword",
+    "title",
+    "reader",
+    "sections"
+  ],
+  "title": "Plan",
+  "type": "object"
+}

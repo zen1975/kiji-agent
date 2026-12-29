@@ -1,0 +1,185 @@
+{
+  "$defs": {
+    "Cta": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https?://",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "url"
+      ],
+      "title": "Cta",
+      "type": "object"
+    },
+    "NgTerm": {
+      "additionalProperties": false,
+      "properties": {
+        "term": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Term",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "term"
+      ],
+      "title": "NgTerm",
+      "type": "object"
+    },
+    "WritingOverrides": {
+      "additionalProperties": false,
+      "description": "文章規則の企業ごとの上書き。指定しない項目は既定値（config/defaults）を使う。",
+      "properties": {
+        "title_min": {
+          "anyOf": [
+            {
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title Min"
+        },
+        "title_max": {
+          "anyOf": [
+            {
+              "maximum": 200,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title Max"
+        },
+        "min_chars": {
+          "anyOf": [
+            {
+              "maximum": 100000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Chars"
+        },
+        "forbidden_tags": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Forbidden Tags"
+        },
+        "override": {
+          "additionalProperties": true,
+          "description": "writing.yaml と同じ形で、この企業だけ置き換える項目（例: {faq: {required: false}}）",
+          "title": "Override",
+          "type": "object"
+        }
+      },
+      "title": "WritingOverrides",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "rules.yaml：企業ごとの禁止事項・規制・CTA・文章規則の上書き。",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "ng_terms": {
+      "description": "本文に出してはいけない語",
+      "items": {
+        "$ref": "#/$defs/NgTerm"
+      },
+      "title": "Ng Terms",
+      "type": "array"
+    },
+    "ng_topics": {
+      "description": "扱わない商品・話題（KW 選定でも使う）",
+      "items": {
+        "type": "string"
+      },
+      "title": "Ng Topics",
+      "type": "array"
+    },
+    "regulations": {
+      "description": "業種の規制（医療広告ガイドラインなど）",
+      "items": {
+        "type": "string"
+      },
+      "title": "Regulations",
+      "type": "array"
+    },
+    "other_brands": {
+      "description": "混ぜてはいけない他社名・他社ブランド",
+      "items": {
+        "type": "string"
+      },
+      "title": "Other Brands",
+      "type": "array"
+    },
+    "required_terms": {
+      "description": "記事に入れてほしいと企業が指定した語（QC では参考として数える）",
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Terms",
+      "type": "array"
+    },
+    "cta": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Cta"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "writing": {
+      "$ref": "#/$defs/WritingOverrides"
+    }
+  },
+  "title": "Rules",
+  "type": "object"
+}

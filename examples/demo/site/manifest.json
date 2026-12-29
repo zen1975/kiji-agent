@@ -1,0 +1,11 @@
+[
+  {"url": "https://www.example.com/", "file": "index.html", "kind": "page"},
+  {"url": "https://www.example.com/company/", "file": "company.html", "kind": "page"},
+  {"url": "https://www.example.com/price/", "file": "price.html", "kind": "page"},
+  {"url": "https://www.example.com/flow/", "file": "flow.html", "kind": "page"},
+  {"url": "https://www.example.com/guarantee/", "file": "guarantee.html", "kind": "page"},
+  {"url": "https://www.example.com/faq/", "file": "faq.html", "kind": "page"},
+  {"url": "https://www.example.com/blog/bath-period/", "file": "blog/bath-period.html", "kind": "article"},
+  {"url": "https://www.example.com/blog/kitchen-cost/", "file": "blog/kitchen-cost.html", "kind": "article"},
+  {"url": "https://www.example.com/blog/toilet-choose/", "file": "blog/toilet-choose.html", "kind": "article"}
+]

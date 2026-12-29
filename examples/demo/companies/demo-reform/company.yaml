@@ -1,0 +1,121 @@
+# 架空の会社のデモ。工程1をエージェントが終えたときの company.yaml の見本。
+schema_version: 1
+key: demo-reform
+name: そよかぜ住まい工房
+site_url: https://www.example.com/
+industry: 住宅リフォーム（水まわり）
+areas: [そよかぜ市, あおば町, みなと町]
+services: [浴室リフォーム, キッチンリフォーム, トイレ交換, 洗面台交換]
+
+sources:
+  - {id: top, kind: url, ref: "https://www.example.com/", title: トップ, checked_at: 2026-12-29}
+  - {id: company, kind: url, ref: "https://www.example.com/company/", title: 会社概要, checked_at: 2026-12-29}
+  - {id: price, kind: url, ref: "https://www.example.com/price/", title: 料金の目安, checked_at: 2026-12-29}
+  - {id: flow, kind: url, ref: "https://www.example.com/flow/", title: リフォームの流れ, checked_at: 2026-12-29}
+  - {id: guarantee, kind: url, ref: "https://www.example.com/guarantee/", title: 保証とアフター点検, checked_at: 2026-12-29}
+  - {id: faq, kind: url, ref: "https://www.example.com/faq/", title: よくある質問, checked_at: 2026-12-29}
+  - {id: interview, kind: document, ref: interview.md, title: 取材シート（2026年12月）, checked_at: 2026-12-29}
+
+facts:
+  - id: founded
+    category: profile
+    statement: 2008年に創業しました。
+    values: [2008年]
+    source: company
+  - id: track-record
+    category: case
+    statement: これまでの施工実績は1,200件を超えています。
+    values: ["1,200件"]
+    source: top
+  - id: staff
+    category: profile
+    statement: 従業員は12名で、一級建築士1名と二級施工管理技士3名が在籍しています。
+    values: [12名, 一級建築士, 二級施工管理技士]
+    source: company
+  - id: one-person-in-charge
+    category: profile
+    statement: 担当者が最初のご相談から工事の完了まで一人で受け持つ担当制です。
+    values: [担当制]
+    source: top
+  - id: free-survey
+    category: service
+    statement: 現地調査とお見積もりは無料です。
+    values: [無料]
+    source: faq
+  - id: area
+    category: area
+    statement: 対応エリアは、そよかぜ市・あおば町・みなと町です。
+    values: [そよかぜ市, あおば町, みなと町]
+    source: top
+  - id: hours
+    category: contact
+    statement: 営業時間は9:00〜18:00で、定休日は水曜日です。
+    values: ["9:00〜18:00", 水曜日]
+    source: company
+  - id: price-bath-unit
+    category: pricing
+    statement: ユニットバスからユニットバスへの交換は、78万円〜135万円が目安です（税込）。
+    values: [78万円〜135万円]
+    source: price
+  - id: price-bath-conventional
+    category: pricing
+    statement: 在来工法の浴室からユニットバスへの交換は、110万円〜180万円が目安です（税込）。
+    values: [110万円〜180万円]
+    source: price
+  - id: price-kitchen
+    category: pricing
+    statement: 同じ位置でのシステムキッチン交換は、65万円〜160万円が目安です（税込）。
+    values: [65万円〜160万円]
+    source: price
+  - id: price-toilet-sink
+    category: pricing
+    statement: トイレ交換は18万円〜45万円、洗面台交換は15万円〜40万円が目安です（税込）。
+    values: [18万円〜45万円, 15万円〜40万円]
+    source: price
+  - id: period-bath
+    category: process
+    statement: 工期は、ユニットバスの交換で4〜5日、在来工法からの交換で6〜8日です。
+    values: [4〜5日, 6〜8日]
+    source: price
+  - id: period-kitchen
+    category: process
+    statement: システムキッチン交換の工期は2〜4日です。
+    values: [2〜4日]
+    source: price
+  - id: period-toilet-sink
+    category: process
+    statement: トイレ交換と洗面台交換の工期は、どちらも1日です。
+    values: [1日]
+    source: price
+  - id: survey-time
+    category: process
+    statement: 現地調査は30分〜1時間ほどで、見積もりとプランは現地調査から1週間ほどで出します。
+    values: [30分〜1時間, 1週間]
+    source: flow
+  - id: lead-time
+    category: process
+    statement: 契約から工事の開始までは2〜3週間が目安です。
+    values: [2〜3週間]
+    source: flow
+  - id: neighbor-greeting
+    category: service
+    statement: 工事の前のご近所へのあいさつは当社が行います。
+    values: []
+    source: flow
+  - id: warranty
+    category: guarantee
+    statement: 施工部分には最長10年の工事保証を付けています。
+    values: [最長10年]
+    source: guarantee
+  - id: inspection
+    category: guarantee
+    statement: 工事のあと、1年目と5年目に無料の点検にうかがいます。
+    values: [1年目, 5年目]
+    source: guarantee
+
+people:
+  - id: yamamoto
+    name: 山本 太一
+    role: 一級建築士
+    profile: 施工管理の経験15年。浴室・キッチンなど水まわりのリフォームを担当
+    source: interview

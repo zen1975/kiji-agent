@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "Claim": {
+      "additionalProperties": false,
+      "description": "企業 DB に無い数字を本文で使うときの出典（一般的な相場・制度など）。",
+      "properties": {
+        "text": {
+          "description": "本文中の表記のまま（例：100万円前後）",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source": {
+          "description": "確かめた公開ページの URL",
+          "maxLength": 2000,
+          "pattern": "^https?://",
+          "title": "Source",
+          "type": "string"
+        },
+        "source_name": {
+          "default": "",
+          "description": "本文に書く出典の名前（例：国土交通省「住宅リフォームの調査」）。数字と同じ段落に書く",
+          "maxLength": 100,
+          "title": "Source Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "source"
+      ],
+      "title": "Claim",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "article.json：執筆の成果物。",
+  "properties": {
+    "keyword": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Keyword",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "slug": {
+      "maxLength": 100,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Slug",
+      "type": "string"
+    },
+    "meta_description": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Meta Description",
+      "type": "string"
+    },
+    "html": {
+      "maxLength": 200000,
+      "minLength": 1,
+      "title": "Html",
+      "type": "string"
+    },
+    "facts_used": {
+      "description": "本文で使った事実の id",
+      "items": {
+        "type": "string"
+      },
+      "title": "Facts Used",
+      "type": "array"
+    },
+    "originals_used": {
+      "description": "本文で使った独自のネタの id",
+      "items": {
+        "type": "string"
+      },
+      "title": "Originals Used",
+      "type": "array"
+    },
+    "author": {
+      "default": "",
+      "description": "著者（company.yaml の people の id）。名前と肩書きを本文に書く",
+      "title": "Author",
+      "type": "string"
+    },
+    "supervisor": {
+      "default": "",
+      "description": "監修者（people の id・任意）。名前と肩書きを本文に書く",
+      "title": "Supervisor",
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    }
+  },
+  "required": [
+    "keyword",
+    "title",
+    "slug",
+    "meta_description",
+    "html"
+  ],
+  "title": "Article",
+  "type": "object"
+}

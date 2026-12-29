@@ -1,0 +1,12 @@
+{
+  "keyword": "浴室リフォーム 費用",
+  "note": "架空の検索上位ページ（デモ用に書き下ろした文章）。実在のサイトではない。",
+  "pages": [
+    {"rank": 1, "url": "https://www.example.net/bath/cost/", "file": "p1.html"},
+    {"rank": 2, "url": "https://reform-guide.example/bathroom-price/", "file": "p2.html"},
+    {"rank": 3, "url": "https://example.org/column/ofuro-reform/", "file": "p3.html"},
+    {"rank": 4, "url": "https://sumai-note.example/bath-renovation/", "file": "p4.html"},
+    {"rank": 5, "url": "https://unitbath-magazine.example/unitbath/", "file": "p5.html"},
+    {"rank": 6, "url": "https://app.example/search?q=bath", "file": "p6.html"}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$defs": {
+    "IndexChunk": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "heading": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "title",
+        "heading",
+        "text"
+      ],
+      "title": "IndexChunk",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "chunks": {
+      "items": {
+        "$ref": "#/$defs/IndexChunk"
+      },
+      "title": "Chunks",
+      "type": "array"
+    }
+  },
+  "title": "ArticleIndex",
+  "type": "object"
+}

@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kiji-agent"
+version = "0.0.1"
+description = "AI エージェントが実行する SEO 記事制作キット（企業DB・基本KW・Google広告KW・設計・執筆・QC）"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "zen1975" }]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.28",
+    "pydantic>=2.13",
+    "pyyaml>=6.0",
+    "beautifulsoup4>=4.14",
+    "lxml>=6.0",
+    "janome>=0.5",
+]
+
+[project.scripts]
+kiji = "kiji_agent.cli:main"
+kiji-mcp = "kiji_agent.mcp_server:main"
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=2.4,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.17",
+    "mypy>=2.5",
+    "pip-audit>=2.7",
+    "types-pyyaml",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kiji_agent"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "S", "C90", "BLE", "PTH", "RUF"]
+# RUF001-003: 日本語の全角記号を「紛らわしい文字」と誤検知するため外す
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

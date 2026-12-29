@@ -1,0 +1,240 @@
+{
+  "$defs": {
+    "Fact": {
+      "additionalProperties": false,
+      "description": "出典のある事実1件。values は QC が記事中の数字・固有名詞と照合する値。",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "profile",
+            "service",
+            "pricing",
+            "process",
+            "guarantee",
+            "case",
+            "faq",
+            "credential",
+            "contact",
+            "area"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "statement": {
+          "description": "事実を1文で",
+          "maxLength": 400,
+          "minLength": 4,
+          "title": "Statement",
+          "type": "string"
+        },
+        "values": {
+          "description": "照合に使う数字・固有名詞。statement に含まれていること",
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "source": {
+          "description": "sources[].id",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "statement",
+        "source"
+      ],
+      "title": "Fact",
+      "type": "object"
+    },
+    "Person": {
+      "additionalProperties": false,
+      "description": "記事の著者・監修者になる人。誰が書いたかを読者に示すために使う（実在の人の名前は本人の了承を得て載せる）。",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "description": "本文に出す名前（表記のまま）",
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "description": "肩書き・資格（例：一級建築士）",
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "profile": {
+          "default": "",
+          "description": "経歴・担当（本文に出してよい範囲）",
+          "maxLength": 300,
+          "title": "Profile",
+          "type": "string"
+        },
+        "source": {
+          "description": "sources[].id（会社概要のページや取材シート）",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "source"
+      ],
+      "title": "Person",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "事実の出典。公開ページの URL か、使う人が渡した資料（docs/ 以下のファイル）。",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "url",
+            "document"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref": {
+          "description": "URL、または企業ディレクトリの docs/ からの相対パス",
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "title": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Title",
+          "type": "string"
+        },
+        "checked_at": {
+          "description": "内容を確認した日",
+          "format": "date",
+          "title": "Checked At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "ref",
+        "checked_at"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "company.yaml",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "key": {
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Key",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "site_url": {
+      "anyOf": [
+        {
+          "pattern": "^https?://",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Site Url"
+    },
+    "industry": {
+      "description": "業種（自由記述）",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Industry",
+      "type": "string"
+    },
+    "areas": {
+      "description": "対応地域",
+      "items": {
+        "type": "string"
+      },
+      "title": "Areas",
+      "type": "array"
+    },
+    "services": {
+      "description": "主なサービス名",
+      "items": {
+        "type": "string"
+      },
+      "title": "Services",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "facts": {
+      "items": {
+        "$ref": "#/$defs/Fact"
+      },
+      "title": "Facts",
+      "type": "array"
+    },
+    "people": {
+      "description": "記事の著者・監修者",
+      "items": {
+        "$ref": "#/$defs/Person"
+      },
+      "title": "People",
+      "type": "array"
+    }
+  },
+  "required": [
+    "key",
+    "name",
+    "industry",
+    "sources"
+  ],
+  "title": "Company",
+  "type": "object"
+}

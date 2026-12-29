@@ -1,0 +1,117 @@
+# 文章規則と QC の基準（既定値）。
+# 執筆の手順書（skills/write）と QC（kiji qc）は、どちらもこのファイルだけを正として読む。
+# 企業ごとの上書きは workspace/companies/<key>/rules.yaml の writing、
+# workspace 全体の上書きは workspace/config/writing.yaml に書く（書いた項目だけが置き換わる）。
+# 実際に使われる値は `kiji article rules <key>` で確かめる。
+
+title:
+  min_chars: 30
+  max_chars: 45
+meta_description:
+  min_chars: 80
+  max_chars: 160
+keyword:
+  in_title: true           # KW の語（空白で区切った各語）がタイトルにすべて入っていること
+body:
+  min_chars: 3000          # 本文（タグを除き、空白を除く）の下限
+  # 上位ページから KW ごとの下限を決める：上位ページの文字数の適正範囲の下端を、
+  # min_chars 〜 top_pages_cap の間に収めて使う（false なら min_chars だけ）
+  from_top_pages: true
+  top_pages_cap: 6000
+headings:
+  h2_min: 4
+  h2_max: 15
+  h3_per_h2_min: 1.0       # H3 の数 ÷ H2 の数（FAQ の質問の H3 も含む）
+faq:
+  required: true
+  heading_pattern: "よくある(ご|お)?質問|FAQ|Q&A"   # この見出し（H2）の下を FAQ とみなす
+  min_questions: 3
+  # 書式：質問は H3 で末尾が「？」、回答は質問の直後の段落（p）。回答の無い質問は不合格
+strong:
+  # 強調（strong）の密度と長さ。強調だらけ・一語だけの強調・文ごとの強調を防ぐ
+  per_1000_min: 4
+  per_1000_max: 12
+  # 自社の既存記事（style_profile.json・3本以上）の強調が下限より少なければ、下限をその値まで下げる（会社の文体を優先）
+  from_style_profile: true
+  avg_chars_min: 5
+  avg_chars_max: 16
+cta:
+  # rules.yaml に CTA がある企業は、最後の H2 の中に CTA のリンクを置く（記事の末尾の案内）
+  at_end: true
+links:
+  internal_min: 1          # 内部リンクの候補（design.json）があるとき、本文に入れる自社記事へのリンクの下限
+uniqueness:
+  # 独自性：本文の語のうち、上位ページに出てこない語が占める割合（文字の量で数える）。
+  # 上位ページも記事も「ほかの上位ページ（1つ抜き）」と比べて測り、記事は1つ抜きの平均をとる。
+  # 下限は「上位ページの中でいちばん低いページの値」。社名・サイト名・KW の語は数えない。
+  # gate: false のあいだは参考（合否に使わない）。実在の上位ページで、言い過ぎや語の差し込みなしに
+  # 下限を超えた記事をまだ作れていないため（浴室リフォーム 費用：下限 8.0% に対し 4.5%）。
+  # 使った事実の数と独自の話題は、常に合否に使う
+  gate: false
+  floor_from_top_pages: true
+  min_share: 0.0           # 上位ページから下限が取れないときの下限（％）
+  min_facts: 5
+original:
+  min_topics: 1            # plan.yaml の original_topics（上位ページに無い独自の話題）の下限
+  # 使う独自のネタ（originals.yaml）の件数の下限（解決策と独自の話題の合計）。実在の上位ページでの実測で、
+  # 5千字ほどの記事に2件では文の割合が 7.8%、3件で 10.9% になり、下の sentence_share 10% と合う
+  min_items: 3
+  require_experience: true # そのうち1件は経験の種類（case・voice・opinion・method）
+  # 独自のネタが KW に使えるかの基準。別のサービス（company.yaml の services のうち KW の主題でないもの）の話は
+  # 使えない。KW の主題に触れているか、topics のうちこの数以上が上位ページの2件以上に出ていれば使える
+  min_topic_pages: 2
+  # 独自のネタが「書かれた」とみなす基準：ネタの文章の漢字・カタカナの2字組のうち、本文にある割合。
+  # 値のあるネタは値のある文とその前後の文で、値の無いネタは連続する3文で測る。値だけを並べた文を通さないため。
+  recall_with_values: 0.4
+  recall_no_values: 0.5
+  # 本文の文のうち、独自のネタを書いた文の字数の割合の下限。事実（company.yaml）だけの文は数えない
+  sentence_share: 0.10
+  quote_min_chars: 15      # この長さ以上の「」の言葉は、独自のネタ・事実・claims のどれかに無ければ不合格
+freshness:
+  # 情報の新しさ（Google の「正確で新しい事実」）。記事で使う事実・独自のネタ・著者の出典は、
+  # 確認日（company.yaml の sources[].checked_at）からこの日数以内であること。古ければ確かめ直して日付を更新する
+  max_age_days: 365
+citations:
+  # DB の外の数字（article.json の claims）は、数字と同じ段落に出典の名前（source_name）を書く。
+  # 出典の明示は生成 AI の回答で使われやすくなった手法の一つ（GEO の論文の Cite Sources）
+  name_in_body: true
+author:
+  # 誰が書いたか（Google の「Who」）。著者の名前と肩書きを本文に書く。監修者は任意
+  required: true
+solution:
+  # 解決策（LLMO 対策）。根拠は必ず独自のネタにする。調査と理由は docs の設計書を参照
+  required: true
+  min_originals: 1
+  require_experience: true
+  require_evidence: true   # 解決策の範囲に、独自のネタの数字か、独自のネタにある言葉の「」引用がある
+  # 結論（answer）の語の半分以上を、最初の見出しの前の導入文に書く。
+  # 調査した資料はこの形を直接は検証していないので、既定は参考（合否に使わない）
+  answer_in_lead: true
+  answer_in_lead_gate: false
+top_pages:
+  # 上位ページからの転載を見る。独立した上位ページ同士の重なりは実測 0.0〜1.6%（10字の連なり）
+  copy_ng: 0.06
+  copy_warn: 0.03
+  copy_run_chars: 30       # この長さ以上の同じ文字の連なりが上位ページにあれば転載として不合格
+tags:
+  # 本文 HTML で使ってよいタグ。これ以外のタグがあれば不合格
+  allowed: [h2, h3, h4, p, br, strong, em, a, table, thead, tbody, tr, th, td,
+            ul, ol, li, blockquote, cite, figure, figcaption, img, span, div]
+  # 使ってはいけないタグ（allowed より優先）。企業ごとに rules.yaml の writing.forbidden_tags で足せる
+  forbidden: []
+prose:
+  # 語を並べただけの文章を落とす。普通の文章は、です/ます率 0.8〜0.9・読点の間隔 16〜21字ほどになり、
+  # 語の羅列は です/ます率 0.05 以下・読点の間隔 5〜9字ほどになる
+  min_desu_masu_ratio: 0.6
+  min_clause_chars: 12.0
+variety:
+  # 共起語（上位ページの半数以上が使う語）を本文で何種類使っているか。
+  # 下限 = min(千字あたり per_1000 種, 候補の share)。語の差し込みは禁止。話題を足して満たす
+  per_1000: 18
+  share: 0.5
+  min_vocabulary: 40      # 候補がこれより少ない設計は「薄い」として作り直させる
+similarity:
+  # 同じ企業の既存記事・workspace 内の他の記事との重なり（10字の連なりの一致率）
+  shingle_chars: 10
+  ng: 0.20
+  warn: 0.10

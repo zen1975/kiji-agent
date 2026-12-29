@@ -1,0 +1,54 @@
+{
+  "$defs": {
+    "Seed": {
+      "additionalProperties": false,
+      "properties": {
+        "keyword": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Keyword",
+          "type": "string"
+        },
+        "reason": {
+          "description": "この会社の基本 KW にする理由",
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "keyword",
+        "reason"
+      ],
+      "title": "Seed",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "seeds.yaml",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "approved": {
+      "default": false,
+      "description": "使う人が承認したら true（エージェントは書き換えない）",
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "seeds": {
+      "items": {
+        "$ref": "#/$defs/Seed"
+      },
+      "maxItems": 20,
+      "title": "Seeds",
+      "type": "array"
+    }
+  },
+  "title": "Seeds",
+  "type": "object"
+}

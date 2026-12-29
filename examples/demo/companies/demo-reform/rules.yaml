@@ -1,0 +1,14 @@
+# 架空の会社のデモ。企業ごとの禁止事項と CTA。
+schema_version: 1
+ng_terms:
+  - {term: 業界最安, reason: 根拠を示せない最上級表現}
+  - {term: 絶対に, reason: 断定表現}
+ng_topics:
+  - 外壁塗装（取り扱っていない）
+  - 屋根工事（取り扱っていない）
+regulations: []
+other_brands: []
+cta:
+  text: 現地調査とお見積もりは無料です。浴室・キッチン・トイレのリフォームはお気軽にご相談ください。
+  url: https://www.example.com/
+writing: {}

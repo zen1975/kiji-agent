@@ -1,0 +1,79 @@
+{
+  "properties": {
+    "article_count": {
+      "default": 0,
+      "title": "Article Count",
+      "type": "integer"
+    },
+    "sentence_count": {
+      "default": 0,
+      "title": "Sentence Count",
+      "type": "integer"
+    },
+    "desu_masu_ratio": {
+      "default": 0.0,
+      "title": "Desu Masu Ratio",
+      "type": "number"
+    },
+    "da_dearu_ratio": {
+      "default": 0.0,
+      "title": "Da Dearu Ratio",
+      "type": "number"
+    },
+    "question_ratio": {
+      "default": 0.0,
+      "title": "Question Ratio",
+      "type": "number"
+    },
+    "avg_paragraph_chars": {
+      "default": 0.0,
+      "title": "Avg Paragraph Chars",
+      "type": "number"
+    },
+    "avg_sentences_per_paragraph": {
+      "default": 0.0,
+      "title": "Avg Sentences Per Paragraph",
+      "type": "number"
+    },
+    "avg_h2": {
+      "default": 0.0,
+      "title": "Avg H2",
+      "type": "number"
+    },
+    "avg_h3_per_h2": {
+      "default": 0.0,
+      "title": "Avg H3 Per H2",
+      "type": "number"
+    },
+    "strong_per_1000_chars": {
+      "default": 0.0,
+      "title": "Strong Per 1000 Chars",
+      "type": "number"
+    },
+    "avg_strong_chars": {
+      "default": 0.0,
+      "title": "Avg Strong Chars",
+      "type": "number"
+    },
+    "avg_chars": {
+      "default": 0.0,
+      "title": "Avg Chars",
+      "type": "number"
+    },
+    "has_summary_ratio": {
+      "default": 0.0,
+      "description": "末尾に「まとめ」見出しがある記事の割合",
+      "title": "Has Summary Ratio",
+      "type": "number"
+    },
+    "frequent_endings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Frequent Endings",
+      "type": "array"
+    }
+  },
+  "title": "StyleProfile",
+  "type": "object"
+}

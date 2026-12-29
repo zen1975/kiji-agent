@@ -1,0 +1,61 @@
+{
+  "$defs": {
+    "KnowledgeChunk": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "heading": {
+          "title": "Heading",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "candidates": {
+          "description": "事実になりそうな文（要確認）",
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "title",
+        "heading",
+        "category",
+        "text"
+      ],
+      "title": "KnowledgeChunk",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "chunks": {
+      "items": {
+        "$ref": "#/$defs/KnowledgeChunk"
+      },
+      "title": "Chunks",
+      "type": "array"
+    }
+  },
+  "title": "Knowledge",
+  "type": "object"
+}
